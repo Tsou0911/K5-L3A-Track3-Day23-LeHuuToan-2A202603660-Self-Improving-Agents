@@ -1,0 +1,12 @@
+{
+  "target_cluster": "dedupe:edge_order",
+  "hypothesis": "Các tác vụ dedupe đều trượt evaluator ở edge_order dù visible test đạt; nhiều khả năng cách khử trùng lặp làm mất thứ tự xuất hiện đầu tiên, đặc biệt với phần tử dạng list.",
+  "lesson": "When removing duplicates, retain the first occurrence of each item in encounter order, including list-valued items. Apply reverse only to the unique result and omit the configured sentinel.",
+  "evidence_task_ids": [
+    "dev-dedupe-0ca8583033",
+    "dev-dedupe-8b4a15e2ea",
+    "dev-dedupe-d3da4beb4a"
+  ],
+  "predicted_delta_pp": 10.0,
+  "predicted_token_change_pct": 10.0
+}
