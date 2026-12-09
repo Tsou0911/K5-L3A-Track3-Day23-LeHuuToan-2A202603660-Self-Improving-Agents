@@ -45,7 +45,8 @@ def release(version: str, gate_report: Path, lock: Path, approve: bool) -> dict:
 
         locked = lock_ops.verify(workspace, lock)
         report = read_json(gate_report)
-        if (report.get("decision") != "ACCEPT" or report.get("exit_code") != 0
+        if (report.get("decision") != "ACCEPT" or type(report.get("exit_code")) is not int
+                or report["exit_code"] != 0
                 or report.get("lock_hash") != file_hash(lock)
                 or report.get("cand_hash") != locked["cand_hash"]
                 or report.get("prereg_hash") != locked["prereg_hash"]):
